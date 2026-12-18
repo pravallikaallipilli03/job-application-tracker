@@ -100,6 +100,7 @@ npm install
 
 ## Environment Variables
 `backend/.env`
+Copy `backend/.env.example` to `backend/.env` and replace the placeholders with your own MongoDB Atlas details. Never commit your real `.env` file.
 | Variable | Description |
 |---|---|
 | `PORT` | Backend port (5001) |

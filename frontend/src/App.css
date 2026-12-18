@@ -54,3 +54,39 @@ input, select, textarea { padding: 9px 10px; border: 1px solid #d1d5db; border-r
 @media (max-width: 600px) {
   .form-grid { grid-template-columns: 1fr; }
 }
+/* ---------- Visual polish ---------- */
+body { background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%); min-height: 100vh; }
+
+header {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  padding: 22px 26px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+}
+header h1 { color: #fff; }
+header .btn.primary { background: #fff; color: #1e3a8a; }
+
+.stat-card { border-top: 4px solid #cbd5e1; transition: transform 0.15s; }
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card.total { border-top-color: #1e3a8a; }
+.stat-card:nth-child(2) { border-top-color: #3b82f6; }
+.stat-card:nth-child(3) { border-top-color: #f59e0b; }
+.stat-card:nth-child(4) { border-top-color: #8b5cf6; }
+.stat-card:nth-child(5) { border-top-color: #22c55e; }
+.stat-card:nth-child(6) { border-top-color: #ef4444; }
+
+.job-card {
+  border-left: 5px solid #3b82f6;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.job-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+.job-card:has(.badge.online-assessment) { border-left-color: #f59e0b; }
+.job-card:has(.badge.interview) { border-left-color: #8b5cf6; }
+.job-card:has(.badge.selected) { border-left-color: #22c55e; }
+.job-card:has(.badge.rejected) { border-left-color: #ef4444; }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}

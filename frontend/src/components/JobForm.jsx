@@ -18,13 +18,15 @@ const emptyForm = {
 export default function JobForm({ initialData, onSubmit, onCancel, submitting }) {
   const [form, setForm] = useState(
     initialData
-      ? { ...emptyForm, ...initialData, applicationDate: initialData.applicationDate.slice(0, 10) }
+          ? { ...emptyForm, ...initialData, applicationDate: initialData.applicationDate ? String(initialData.applicationDate).slice(0, 10) : "" }
       : emptyForm
   );
   const [errors, setErrors] = useState({});
-
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+    if (errors[name]) setErrors({ ...errors, [name]: undefined });
+};
   const validate = () => {
     const e = {};
     if (!form.company.trim()) e.company = "Company name is required";
@@ -36,11 +38,19 @@ export default function JobForm({ initialData, onSubmit, onCancel, submitting })
     return e;
   };
 
-  const handleSubmit = (ev) => {
+    const handleSubmit = (ev) => {
     ev.preventDefault();
     const e = validate();
     setErrors(e);
-    if (Object.keys(e).length === 0) onSubmit(form);
+    if (Object.keys(e).length === 0) {
+      onSubmit({
+        ...form,
+        company: form.company.trim(),
+        jobTitle: form.jobTitle.trim(),
+        location: form.location.trim(),
+        jobUrl: form.jobUrl.trim(),
+      });
+    }
   };
 
   return (
